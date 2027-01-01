@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <base href="./">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Reader — 极简、快速、独立的数字书籍式阅读与知识归档平台，内置 RSS 与 MCP 接口">
+  <meta name="theme-color" content="#1b78f3">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Reader">
+  <title>Reader</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="alternate" type="application/rss+xml" title="Reader RSS" href="https://pipeline.cloud.run/rss.xml">
+  <link rel="alternate" type="application/atom+xml" title="Reader Atom" href="https://pipeline.cloud.run/atom.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('reader-theme') || localStorage.getItem('alchemy-theme');
+        var map = {
+          light: ['#f4f5f7','#ffffff','#f7f8fa','#eef0f4','#f4f5f7','#1d2129','#4e5969','#86909c','#e5e8ef','rgba(15,23,42,0.06)','#1b88ee','rgba(27,136,238,0.09)'],
+          eink: ['#eeeeee','#fafafa','#f2f2f2','#e5e5e5','#efefef','#111111','#333333','#666666','#dcdcdc','rgba(0,0,0,0.08)','#111111','rgba(17,17,17,0.08)'],
+          warm: ['#efeae0','#faf6ee','#eae3d5','#e4dbca','#f1eadc','#34291e','#5e4f3f','#8b7b68','#e2d7c3','rgba(52,41,30,0.08)','#b36324','rgba(179,99,36,0.10)'],
+          green: ['#e3ece0','#eff5ec','#dbe6d7','#d1e0cc','#e3ede0','#1d3122','#435c49','#68806d','#cadac4','rgba(29,49,34,0.08)','#1e7a4b','rgba(30,122,75,0.10)'],
+          dark: ['#121417','#191c21','#15181d','#22262e','#20242c','#dce0e6','#a8b0bc','#7b8494','#282d37','rgba(255,255,255,0.07)','#4b9bff','rgba(75,155,255,0.14)']
+        };
+        var active = (t && map[t]) ? t : 'light';
+        var v = map[active];
+        var ks = ['--c-bg-app','--c-bg-paper','--c-bg-sidebar','--c-bg-hover','--c-bg-subtle','--c-text','--c-text-secondary','--c-text-muted','--c-border','--c-hairline','--c-accent','--c-accent-soft'];
+        document.documentElement.dataset.theme = active;
+        for (var i = 0; i < ks.length; i++) document.documentElement.style.setProperty(ks[i], v[i]);
+      } catch(e) {}
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function(){
+          navigator.serviceWorker.register('./sw.js').catch(function(){});
+        });
+      }
+    })();
+  </script>
+<link rel="stylesheet" href="styles-DCGX63PO.css"></head>
+<body class="h-[100dvh] w-screen overflow-hidden">
+  <app-root></app-root>
+<script src="main-N7MTNL6V.js" type="module"></script></body>
+</html>

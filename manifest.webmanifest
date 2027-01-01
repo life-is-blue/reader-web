@@ -1,0 +1,18 @@
+{
+  "name": "Reader",
+  "short_name": "Reader",
+  "description": "极简、快速的个人与公共 RSS 聚合阅读器，支持专属订阅、云端同步、RSS 与 MCP",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fcfbfa",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

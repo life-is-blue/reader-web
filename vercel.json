@@ -1,0 +1,82 @@
+{
+  "version": 2,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": ".",
+  "headers": [
+    {
+      "source": "/(.*\\.(?:js|css|woff2|svg|png|webp|avif|ico))",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, s-maxage=60, stale-while-revalidate=600"
+        },
+        {
+          "key": "Link",
+          "value": "</api/manifest>; rel=preload; as=fetch; crossorigin, </api/articles?page=1&limit=28>; rel=preload; as=fetch; crossorigin"
+        }
+      ]
+    },
+    {
+      "source": "/index.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, s-maxage=60, stale-while-revalidate=600"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://pipeline.cloud.run/api/:path*"
+    },
+    {
+      "source": "/rss.xml",
+      "destination": "https://pipeline.cloud.run/rss.xml"
+    },
+    {
+      "source": "/feed.xml",
+      "destination": "https://pipeline.cloud.run/rss.xml"
+    },
+    {
+      "source": "/atom.xml",
+      "destination": "https://pipeline.cloud.run/atom.xml"
+    },
+    {
+      "source": "/feed.json",
+      "destination": "https://pipeline.cloud.run/feed.json"
+    },
+    {
+      "source": "/mcp",
+      "destination": "https://pipeline.cloud.run/mcp"
+    },
+    {
+      "source": "/u/:id",
+      "destination": "https://pipeline.cloud.run/u/:id"
+    },
+    {
+      "source": "/((?!api/|.*\\.(?:js|css|json|xml|webmanifest|png|jpg|jpeg|webp|svg|ico|woff2|txt|map)$).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
